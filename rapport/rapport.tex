@@ -1,0 +1,337 @@
+\documentclass[12pt]{article}
+\usepackage[french]{babel}%langue française
+\usepackage{contour}
+\usepackage{graphicx}
+
+\documentclass[12pt]{article}
+\usepackage[french]{babel}%langue française
+\usepackage{contour}
+\usepackage{graphicx}
+\documentclass[a4paper]{report}
+\usepackage[utf8]{inputenc}%encodage des caractères
+\usepackage[T1]{fontenc}%encodage de la police
+\usepackage[francais]{babel}
+\usepackage{graphicx}
+\usepackage{fullpage}
+\usepackage{eso-pic}
+ 
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\newcommand{\blap}[1]{\vbox to 0pt{#1\vss}}
+\newcommand\AtUpperLeftCorner[3]{%
+  \put(\LenToUnit{#1},\LenToUnit{\dimexpr\paperheight-#2}){\blap{#3}}%
+}
+\newcommand\AtUpperRightCorner[3]{%
+  \put(\LenToUnit{\dimexpr\paperwidth-#1},\LenToUnit{\dimexpr\paperheight-#2}){\blap{\llap{#3}}}%
+}
+%\Huge \textbf {\contour[3]{red}{RAPPORT Projet TPA}}\normalsize \\
+\title {\contour[3]{red}{Jeu d'assemblage de forme(Tetris)}}
+\author{ISSA CHEIKH RAMATOULAYE FATMA}
+%\date{\textbf{10.04.2020}}
+\date{\today}
+\newcommand{\umlscale}{0.5}%pour les diagrammes de classes
+
+ 
+\begin{document}
+ 
+\begin{titlepage}
+    \enlargethispage{2cm}
+ 
+    \AddToShipoutPicture{
+        %\AtUpperLeftCorner{1.5cm}{1cm}{\includegraphics[width=4cm]{images/tetris.png}}
+       %  \AtUpperRightCorner{1.5cm}{1cm}{\includegraphics[width=6.5cm]{images/logo.png}}
+       
+    }
+ \maketitle
+ 
+    \begin{center}
+   % \vspace*{5cm}
+ %
+   %     \textsc{\@title}
+    %    \HRule
+     %   \vspace*{0.5cm}
+ %
+       % \large{\@author} 
+  %  \end{center}
+ 
+   % \vspace*{9.2cm}
+    \includegraphics[scale=0.4]{./images/tetris.png} 
+\end {center}
+
+
+\thispagestyle{empty}
+\setcounter{page}{0}% Pour que la page de garde ne soit pas numérotée
+
+%Page1
+\newpage
+\tableofcontents
+
+%Page2 INTODUCTION
+\newpage
+\maketitle
+\section*{Introduction :}
+\paragraph{}
+Pour réaliser un projet informatique on a besoin d’un cahier des charges et une bonne méthode de conception pour pouvoir le réaliser, Ainsi la méthode de conception nous permet de faire la conception l’écriture et mise au point d'un logiciel.\\
+\paragraph{}
+Dans notre cas, notre objectif est de réaliser   une application de jeu dotée d’une interface graphique ,qui consiste à assembler des formes de sortes qu’elles occupent le moins de place possible de ce fait on s’inspire sur le jeu du tetris.\\
+Dans notre programme nous allons utiliser le java comme langage, et le modèle MVC pour bien travailler l’interface graphique.
+
+%SECTION1
+\section{Principe du Jeu :}
+\paragraph{}
+Le but de notre programme est de réaliser un jeu de forme de ce fait on va se baser sur le jeu de tetris mais comment fonctionne le jeu .\\
+\paragraph{}
+Au début on dispose d’un plateau de jeu ou toutes les pièces seront disposée à l’aire de ce plateau, et chaque forme de pièce doit être stockée dans un tableau à deux dimensions.\\
+Le joueur a la possibilité de choisir une pièce au hasard en cliquant dessus et doit arranger la chute des pièces tout en sachant que son but est de minimiser l’espace occupée par l’ensemble des pieces.
+Donc au niveau de chaque pièce,l’utilisateur doit avoir la possibilité de faire des rotations horaire ou anti-horaire afin de crée une ligne complète qui s’éliminera, cela permet d'augmenter son score en fonction du nombre de briques placées et du nombre de lignes complétée,
+Les blocs ne tarderont pas à s'accumuler et s'ils parviennent jusqu'en haut de l'écran, c'est 'Game Over'.
+% Il clique sur le bouton score et son score sera calculé.
+
+% PAGE 3 Objectifs du PROJET
+\newpage
+\section{Phase d'analyse et de conception:}
+\subsection{Diagramme de classe de l'application:}
+\begin{figure}[htpb]
+  \centering
+  \includegraphics[scale=\umlscale]{./images/Dia1.png}
+  \caption{\emph{Réalisation} diagramme de classe du modele}
+  \label{fig:mvc}
+\end{figure}
+\vspace{0.25cm}
+
+\begin{figure}[htpb]
+  \centering
+  \includegraphics[scale=\umlscale]{./images/Dia2.png}\\
+  \caption{\emph Diagramme de classe pour la vue}
+  \label{fig:mvc}
+  \end{figure}
+\vspace{0.25cm}
+
+\begin{figure}[htpb]
+  \centering
+  \includegraphics[scale=\umlscale]{./images/Dia3.png}\\
+  \caption{\emph Diagramme de classe du controller}
+  \label{fig:mvc}
+\end{figure}
+\vspace{0.25cm}
+
+\newpage
+\subsection{Fonctionnalités du code(Algorithme):}
+Pour l'implémentation de notre algorithme,nous avons utilisé un packages src qui contient:
+\begin{itemize}
+\item[•]{Le modele}
+\item[•]{La vue}
+\item[•]{Le controller}
+\end{itemize}
+\subsubsection{Le modele:}
+Il représente le modele de notre application.Il est constitué des classes suivantes:
+\begin{itemize}
+\item[•]{L'interface Piece.java}
+\item[•]{La classe PieceImplement.java}
+\item[•]{La classe PieceL.java}
+\item[•]{La classe PieceRectangle.java}
+\item[•]{La classe PieceT.java}
+\item[•]{La classe Plateau.java}
+\item[•]{La classe Position.java}
+\item[•]{La classe Robot.java}
+\item[•]{La classe FactoryBuilder.java}
+\item[•]{La classe MainConsole.java}
+\item[•]{La classe exécutable Test.java}
+\end{itemize}
+\begin{enumerate}
+\item{{\fbox{{\contour[3]{blue} {PieceImplement.java}}}}}%L'interface Piece
+\vspace{0.25cm}
+
+Cette classe permet d’implémenter l'interface Piece et crée une pièce quelconque.
+\underline{\textbf{Attributs:}}
+\begin{itemize}
+\item{Un tableau tabH $\Rightarrow$ pour l'orientation de la pièce vers le Haut .}
+\item{Un tableau tabB $\Rightarrow$ pour l'orientation de la pièce vers le Bas .}
+\item{Un tableau tabD $\Rightarrow$ pour l'orientation de la pièce vers la Droite.}
+\item{Un tableau tabG $\Rightarrow$ pour l'orientation de la pièce vers la gauche.}
+\item{un tableau orientation $\Rightarrow$ pour l'orientation de la pièce.}
+\item{Un attribut h de type int $\Rightarrow$ pour déterminer la hauteur .}
+\item{Un attribut l de type int $\Rightarrow$ pour déterminer la largeur .}
+\item{Un attribut p de type Position $\Rightarrow$ pour déterminer la position .}
+\end{itemize}
+
+
+\underline{\textbf{Méthodes:}}
+\begin{itemize}
+\item{Le constructeur PieceImplement(Position p,int h,int l )
+$\Rightarrow$ qui prend en paramètre les attributs p,l et h et permet de les initialiser ainsi que les 4 tableaux de position.
+Au début on remplis avec des zéros les tableaux et on modifie pour chaque type de pièce.
+Le constructeur nous permet aussi de fixer notre orientation par défaut vers le bas,et les tableaux qui sont orienté vers le Haut et le Bas ont la même taille et ceux de Gauche et Droite ont aussi la même taille .}
+\vspace{0.25cm}
+\item{les getteurs getH(), getL() $\Rightarrow$ pour accéder aux attributs.}
+\item{les getteurs getOrientation(),getPosition(), getTab() $\Rightarrow$ pour définir respectivement l'orientation, la position de la piece.}
+\item{les setteurs setH(), setL(), setPosition() , setOrientation() $\Rightarrow$ qui permettent de modifier respectivement la hauteur, la largeur, la position et l'orientation des pièces.}
+\item{rotationHoraire() $\Rightarrow$ qui permet de faire une orientation horaire de la pièce. L'orientation suivante est définit en fonction de l'orientation actuelle. Par exemple le suivant du droite est le bas,celui du Haut est le Droite. Le suivant du Bas est le gauche et celui du gauche est le haut   .}
+\item{rotationAntiHoraire() $\Rightarrow$ cette methode permet de faire une rotationAntiHoraire des pièces.}
+\item{convertPos() de type Position $\Rightarrow$ qui retourne l'équivalence de la position de la piece selon l'orientation .}
+\item{toString() $\Rightarrow$ qui permet de sauvegarder le tableau dans une chaîne de caractère.}
+\item{occupe() $\Rightarrow$ qui prend en parametre la position de la piece et permet de retourner le maximum entre sa hauteur et sa largeur .}
+
+\end{itemize}
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {PieceL.java}}}}}%Classe PieceL
+\vspace{0.25cm}
+
+Cette classe hérite la classe PieceImplement et permet de créer des pièces sous la forme de L.\\
+Elle possede un constructeur 
+
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {PieceRectangle.java}}}}}%Classe PieceRectangle
+\vspace{0.25cm}
+
+La classe PieceRectangle  hérite la classe PieceImplement  et permet de créer des pieces sous la forme de rectangle.\\
+Elle possede un constructeur qui definit la grille de la pieceL en fonction de l'orientation passée en parametre.
+
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {PieceT.java}}}}}%Classe PieceT
+\vspace{0.25cm}
+
+Cette classe hérite aussi la classe PieceImplement et permet de construire des pièces en forme de T.
+
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {Plateau.java}}}}}%Classe Plateau
+\vspace{0.25cm}
+
+La classe Plateau nous permet de stocker toutes les pièces du jeu, c’est la grille de jeu.
+Elle permet d’ajouter des pièces tout en vérifiant qu’il n’y a pas collision.
+
+\underline{\textbf{Attributs:}}
+\begin{itemize}
+\item{Un attribut listPiece de type ArrayList<Piece>}
+\item{Un attribut hauteur et largeur de type int $\Rightarrow$  pour la hauteur et la largeur du plateau.}
+item{Un attribut nbrAction de type int $\Rightarrow$ correspond aux nombres d'action.}
+item{Un attribut currentPiece de type Piece $\Rightarrow$ pour savoir la pièce courante. }
+\end{itemize}
+\underline{\textbf{Methode:}}
+\begin{itemize}
+\item{Un constructeur Plateau$\Rightarrow$  qui initialise une liste de pièces }
+\item{Les getters getCurrentPiece(), getHauteur(), getLargeur(), getNbrActions() $\Rightarrow$  qui retournent respectivement la piece courante, sa hauteur, sa largeur et le nombre d'action .}
+
+\item{addPiece() de type void$\Rightarrow$  permet d'ajouter une pièce au plateau de jeu. De ce fait elle vérifie d abord si cette pièce est en collision(pas de superposition) avec au moins une pièce existante.}
+\item{pieceConcern() de type Pièce $\Rightarrow$ cette méthode prend une position dans le plateau et retourne la pièce concerner par cette position.}
+\item{listPosition() $\Rightarrow$ cette méthode permet de retourner toute les positions occuper par une pièce dans le plateau. on considère que la position d'une pièce dans le plateau est la position (0,0) dans cette même pièce.}
+\item{intersection() $\Rightarrow$ cette méthode vérifier l'intersection entre 2 pièces. si une position est occupée par les deux pieces on l'ajoute à notre listIntersection. } 
+
+\item{collision() de type boolean$\Rightarrow$ cette méthode permet de vérifier s'il y'a collision entre deux pièces. On vérifie si les deux pieces sont identiques et si la liste d'intersection n'est pas vide ,pour retourner true c'est à dire on a une collision et false sinon. }
+\item{move() $\Rightarrow$ qui permet de déplacer une piece dans la grille de jeu.Dans le cas ou on a une collision,on stock la position de la pièce dans des variables x et y et on crée une nouvelle pièces qui va prendre la nouvelle position.On pourras ajouter la nouvelle pièce si on modifie sa position afin d'éviter la collision sinon on peut la remettre à sa place. }
+\item{getScore() $\Rightarrow$ permet de calculer le score du joueur.}
+\item{toString() $\Rightarrow$ qui permet de visualiser la  grille de  jeu sur  la  sortie standard. }
+\item{makeListPiece(FactoryBuilder)$\Rightarrow$ elle remplit la liste des pieces de façon aléatoire avec la classe FactoryBuilder.}
+
+
+\end{itemize}
+
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {Position.java}}}}}%Classe Position
+\vspace{0.25cm}
+
+Cette Classe permet de définir la position de la piece.\\
+\underline{\textbf{Attributs:}}
+\begin{itemize}
+
+\item{Un attribut x de type int}
+\item{Un attribut y de type int $\Rightarrow$ }
+\end{itemize}
+\vspace{0.25cm}
+
+\underline{\textbf{Methodes:}}
+\begin{itemize}
+\item{Les getters getX() et getY() $\Rightarrow$ pour avoir acces à x et y }
+\item{Les setters setX() et setY() $\Rightarrow$ pour modifier la valeur de x et de y.  }
+\item{equals() $\Rightarrow$ pour modifier la valeur de x et de y.  }
+\item{toString() $\Rightarrow$ qui retourne la position de la pièce en une chaine de caractère.  }
+
+\end{itemize}
+
+\item{{\fbox{{\contour[3]{blue} {Robot.java}}}}}%Classe
+\vspace{0.25cm}
+
+Contient la methode main permettant de faire jouer l'ordinateur.
+Donc c'est la classe qu'on doit exécuter si on veut faire jouer l'ordinateur.
+
+\item{{\fbox{{\contour[3]{blue} {FactoryBuilder.java}}}}}%Classe
+\vspace{0.25cm}
+
+Cette classe permet de creer des pieces avec des formes differentes.
+
+\item{{\fbox{{\contour[3]{blue} {MainConsole.java}}}}}%Classe
+\vspace{0.25cm}
+
+Elle contient une méthode main permettant de jouer dans la console.
+
+
+\item{{\fbox{{\contour[3]{blue} {Test.java}}}}}%Classe Test
+\vspace{0.25cm}
+
+La classe Test nous permet de tester les différentes classes citées précédemment.
+
+
+\end{enumerate}
+
+\subsubsection{La vue:}
+Il contient la représentation de l'interface graphique. Il est constitué une seule  classe:
+
+\vspace{0.25cm}
+\item{{\fbox{{\contour[3]{blue} {Vue.java}}}}}%
+\vspace{0.25cm}
+
+la vue etant l'observer du plateau, precisement de la grille,elle doit être informer des changements de cette dernière.\\
+C'est pourquoi on doit parcourir la grille actuelle à chaque fois.Le modele est mise a jour dans KeyPressed.
+          
+\underline{\textbf{Attributs:}}
+\begin{itemize}
+\item{Un attribut plateauPuzzle de type Plateau }
+\item{Un tableau grille de type int }
+\item{Un attribut pan de type JPanel }
+\end{itemize}
+\vspace{0.25cm}
+
+\underline{\textbf{Methodes:}}
+\begin{itemize}
+\item{Un constructeur $\Rightarrow$ qui permet de remplir la grille en parcourant la liste des positions.Pas trop d'accord avec ça parce qu'il modifie le model, c'est le rôle du Controleur normalement apres actionPerformed  on doit mettre a jour le modele }
+\item{init() $\Rightarrow$ pour initialiser la vue }
+\end{itemize}
+\vspace{0.25cm}
+
+\end{enumerate}
+
+\subsubsection{Le controller:}
+\vspace{0.25cm}
+
+Il contient la logique des actions effectuées par l'utilisateur. Il contient seulement la classe Controller.
+\begin{enumerate}
+\item{{\fbox{{\contour[3]{blue} {Controller.java}}}}}%
+\vspace{0.25cm}
+
+La classe Controller permet de mettre à jour le modele.  Il doit être relier normalement a Keypressed pour lui passer la bonne piece.
+
+\underline{\textbf{Attributs:}}
+\begin{itemize}
+\item{Un attribut Plateau de type Plateau }
+\item{Un tableau pieceChoisi de type Piece }
+\item{Un attribut clickTest de type boolean }
+\item{Un attribut x,y de type int }
+\end{itemize}
+\vspace{0.25cm}
+
+\underline{\textbf{Methodes:}}
+\begin{itemize}
+\item{getPieceChoisi() $\Rightarrow$ pour avoir la piece choisie. }
+\item{setPieceChoisi() $\Rightarrow$ pour modifier la piece choisie. }
+\item{keyPressed() $\Rightarrow$  dans keypressed on aura toujours la pièce avec les mêmes x et y parce que là il donne seulement une bonne pièce mais dans keypressed toujours la piece 0,0 il donne la bonne position, tu verras en affichant les positions dans chaque if. }
+\end{itemize}
+\vspace{0.25cm}
+\newpage
+\section*{Conclusion} 
+Comme demandé on a utilisé le modelé MVC pour pouvoir coder notre application de jeu en mode graphique.\\
+A l'aide de ce projet nous avons pu comprendre et expérimenter les différentes étapes de la conception d'un logiciel,en commençant par l'analyse de la partie UML.De plus la programmation nous a permis d'améliorer nos connaissances en langage Java 
+\end{document}
